@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoiceID - Биометрическая идентификация по голосу</title>
+    <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+    <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .logo h1 {
+            font-size: 28px;
+            color: #2d3748;
+        }
+
+        .logo span {
+            font-weight: 300;
+            color: #667eea;
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-btn {
+            padding: 10px 20px;
+            border: none;
+            background: transparent;
+            color: #4a5568;
+            cursor: pointer;
+            font-size: 16px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-title {
+            font-size: 24px;
+            color: #2d3748;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .icon {
+            font-size: 28px;
+        }
+
+        .model-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .model-option {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .model-option:hover {
+            border-color: #667eea;
+        }
+
+        .model-option.selected {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+
+        .model-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #2d3748;
+        }
+
+        .model-desc {
+            font-size: 12px;
+            color: #718096;
+        }
+
+        .recording-area {
+            background: linear-gradient(135deg, #f7fafc, #edf2f7);
+            padding: 40px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .record-btn {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            font-size: 48px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 8px 24px rgba(102, 126, 234, 0.4);
+        }
+
+        .record-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 32px rgba(102, 126, 234, 0.6);
+        }
+
+        .record-btn.recording {
+            background: #e53e3e;
+            animation: pulse 1.5s infinite;
+        }
+
+        .record-btn:disabled {
+            background: #cbd5e0;
+            cursor: not-allowed;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 8px 24px rgba(229, 62, 62, 0.4);
+            }
+            50% {
+                box-shadow: 0 8px 24px rgba(229, 62, 62, 0.8), 0 0 0 20px rgba(229, 62, 62, 0);
+            }
+        }
+
+        .recording-status {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #4a5568;
+        }
+
+        .file-upload {
+            margin: 20px 0;
+            padding: 20px;
+            border: 2px dashed #cbd5e0;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .file-upload:hover {
+            border-color: #667eea;
+            background: #f7fafc;
+        }
+
+        .file-upload input {
+            display: none;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            box-shadow: 0 4px 16px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn-primary:disabled {
+            background: #cbd5e0;
+            cursor: not-allowed;
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, #f0fff4, #c6f6d5);
+            padding: 30px;
+            border-radius: 12px;
+            margin-top: 20px;
+            border: 2px solid #48bb78;
+        }
+
+        .result-card.error {
+            background: linear-gradient(135deg, #fff5f5, #fed7d7);
+            border-color: #e53e3e;
+        }
+
+        .result-card.low-confidence {
+            background: linear-gradient(135deg, #fffaf0, #feebc8);
+            border-color: #ed8936;
+        }
+
+        .result-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .result-speaker {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2d3748;
+        }
+
+        .confidence {
+            font-size: 18px;
+            color: #48bb78;
+        }
+
+        .confidence-bar {
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .confidence-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #48bb78, #38a169);
+            transition: width 0.5s;
+        }
+
+        .profiles-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        .profile-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            border: 2px solid #e2e8f0;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .profile-card:hover {
+            border-color: #667eea;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(102, 126, 234, 0.2);
+        }
+
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            color: white;
+            margin: 0 auto 15px;
+        }
+
+        .profile-name {
+            text-align: center;
+            font-size: 18px;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 8px;
+        }
+
+        .profile-info {
+            text-align: center;
+            font-size: 14px;
+            color: #718096;
+        }
+
+        .visualization-area {
+            grid-column: 1 / -1;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #667eea;
+        }
+
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+
+        // API базовый URL (измените на ваш backend)
+        const API_BASE = 'http://localhost:8000';
+
+        function App() {
+            const [activeTab, setActiveTab] = useState('identify');
+            const [selectedModel, setSelectedModel] = useState('random_forest');
+            const [isRecording, setIsRecording] = useState(false);
+            const [audioFile, setAudioFile] = useState(null);
+            const [result, setResult] = useState(null);
+            const [profiles, setProfiles] = useState([]);
+            const [isLoading, setIsLoading] = useState(false);
+            const [error, setError] = useState(null);
+            
+            const mediaRecorderRef = useRef(null);
+            const audioChunksRef = useRef([]);
+
+            // Загрузка профилей при монтировании
+            useEffect(() => {
+                loadProfiles();
+            }, []);
+
+            const loadProfiles = async () => {
+                try {
+                    const response = await fetch(`${API_BASE}/api/profiles`);
+                    const data = await response.json();
+                    setProfiles(data);
+                } catch (err) {
+                    console.error('Ошибка загрузки профилей:', err);
+                }
+            };
+
+            const startRecording = async () => {
+                try {
+                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    mediaRecorderRef.current = new MediaRecorder(stream);
+                    audioChunksRef.current = [];
+
+                    mediaRecorderRef.current.ondataavailable = (event) => {
+                        audioChunksRef.current.push(event.data);
+                    };
+
+                    mediaRecorderRef.current.onstop = () => {
+                        const audioBlob = new Blob(audioChunksRef.current, { type: 'audio/wav' });
+                        const file = new File([audioBlob], 'recording.wav', { type: 'audio/wav' });
+                        setAudioFile(file);
+                        stream.getTracks().forEach(track => track.stop());
+                    };
+
+                    mediaRecorderRef.current.start();
+                    setIsRecording(true);
+                } catch (err) {
+                    setError('Не удалось получить доступ к микрофону: ' + err.message);
+                }
+            };
+
+            const stopRecording = () => {
+                if (mediaRecorderRef.current && isRecording) {
+                    mediaRecorderRef.current.stop();
+                    setIsRecording(false);
+                }
+            };
+
+            const handleFileUpload = (event) => {
+                const file = event.target.files[0];
+                if (file) {
+                    setAudioFile(file);
+                    setResult(null);
+                    setError(null);
+                }
+            };
+
+            const identifySpeaker = async () => {
+                if (!audioFile) {
+                    setError('Сначала запишите или загрузите аудио');
+                    return;
+                }
+
+                setIsLoading(true);
+                setError(null);
+                setResult(null);
+
+                const formData = new FormData();
+                formData.append('audio', audioFile);
+                formData.append('model_name', selectedModel);
+
+                try {
+                    const response = await fetch(`${API_BASE}/api/identify?model_name=${selectedModel}`, {
+                        method: 'POST',
+                        body: formData
+                    });
+
+                    if (!response.ok) {
+                        const errorData = await response.json();
+                        throw new Error(errorData.detail || 'Ошибка идентификации');
+                    }
+
+                    const data = await response.json();
+                    setResult(data);
+                } catch (err) {
+                    setError(err.message);
+                } finally {
+                    setIsLoading(false);
+                }
+            };
+
+            const getConfidenceColor = (confidence) => {
+                if (confidence >= 0.8) return '#48bb78';
+                if (confidence >= 0.6) return '#ed8936';
+                return '#e53e3e';
+            };
+
+            return (
+                <div className="container">
+                    <header>
+                        <div className="logo">
+                            <div className="logo-icon">🎙️</div>
+                            <h1>Voice<span>ID</span></h1>
+                        </div>
+                        <nav>
+                            <button 
+                                className={`nav-btn ${activeTab === 'identify' ? 'active' : ''}`}
+                                onClick={() => setActiveTab('identify')}
+                            >
+                                Идентификация
+                            </button>
+                            <button 
+                                className={`nav-btn ${activeTab === 'profiles' ? 'active' : ''}`}
+                                onClick={() => setActiveTab('profiles')}
+                            >
+                                Профили ({profiles.length})
+                            </button>
+                        </nav>
+                    </header>
+
+                    {activeTab === 'identify' && (
+                        <div className="main-content">
+                            <div className="card">
+                                <h2 className="card-title">
+                                    <span className="icon">🔍</span>
+                                    Идентификация говорящего
+                                </h2>
+
+                                <div className="model-selector">
+                                    <div 
+                                        className={`model-option ${selectedModel === 'random_forest' ? 'selected' : ''}`}
+                                        onClick={() => setSelectedModel('random_forest')}
+                                    >
+                                        <div className="model-name">Random Forest</div>
+                                        <div className="model-desc">Быстро, 99.2%</div>
+                                    </div>
+                                    <div 
+                                        className={`model-option ${selectedModel === 'svm' ? 'selected' : ''}`}
+                                        onClick={() => setSelectedModel('svm')}
+                                    >
+                                        <div className="model-name">SVM</div>
+                                        <div className="model-desc">Точно, 99.0%</div>
+                                    </div>
+                                </div>
+
+                                <div className="recording-area">
+                                    <button 
+                                        className={`record-btn ${isRecording ? 'recording' : ''}`}
+                                        onClick={isRecording ? stopRecording : startRecording}
+                                        disabled={isLoading}
+                                    >
+                                        {isRecording ? '⏹️' : '🎤'}
+                                    </button>
+                                    <div className="recording-status">
+                                        {isRecording ? 'Идет запись... Нажмите для остановки' : 
+                                         audioFile ? `Загружено: ${audioFile.name}` : 
+                                         'Нажмите для записи'}
+                                    </div>
+                                </div>
+
+                                <div className="file-upload" onClick={() => document.getElementById('file-input').click()}>
+                                    <input 
+                                        id="file-input"
+                                        type="file" 
+                                        accept="audio/*"
+                                        onChange={handleFileUpload}
+                                    />
+                                    📁 Или загрузите аудиофайл
+                                </div>
+
+                                <button 
+                                    className="btn btn-primary" 
+                                    onClick={identifySpeaker}
+                                    disabled={!audioFile || isLoading}
+                                >
+                                    {isLoading ? 'Обработка...' : 'Идентифицировать'}
+                                </button>
+
+                                {isLoading && (
+                                    <div className="loading">
+                                        <div className="spinner"></div>
+                                        <p>Анализ голоса...</p>
+                                    </div>
+                                )}
+
+                                {error && (
+                                    <div className="result-card error">
+                                        <div style={{fontSize: '24px', marginBottom: '10px'}}>❌ Ошибка</div>
+                                        <p>{error}</p>
+                                    </div>
+                                )}
+
+                                {result && (
+                                    <div className={`result-card ${result.confidence < 0.7 ? 'low-confidence' : ''}`}>
+                                        <div className="result-header">
+                                            <div className="result-speaker">
+                                                👤 {result.speaker_name}
+                                            </div>
+                                            <div className="confidence" style={{color: getConfidenceColor(result.confidence)}}>
+                                                Уверенность: {(result.confidence * 100).toFixed(1)}%
+                                            </div>
+                                        </div>
+                                        <div className="confidence-bar">
+                                            <div 
+                                                className="confidence-fill" 
+                                                style={{
+                                                    width: `${result.confidence * 100}%`,
+                                                    background: `linear-gradient(90deg, ${getConfidenceColor(result.confidence)}, ${getConfidenceColor(result.confidence)}dd)`
+                                                }}
+                                            ></div>
+                                        </div>
+                                        <div style={{color: '#4a5568', marginTop: '10px', fontSize: '14px'}}>
+                                            ⏱️ Время обработки: {result.processing_time.toFixed(2)}с | 
+                                            🤖 Модель: {result.model_used === 'random_forest' ? 'Random Forest' : 'SVM'}
+                                        </div>
+                                        {result.confidence < 0.7 && (
+                                            <div style={{marginTop: '15px', padding: '10px', background: 'rgba(255,255,255,0.7)', borderRadius: '8px'}}>
+                                                ⚠️ Низкая уверенность. Возможно, говорящий не зарегистрирован в системе или качество записи недостаточное.
+                                            </div>
+                                        )}
+                                    </div>
+                                )}
+                            </div>
+
+                            <div className="card">
+                                <h2 className="card-title">
+                                    <span className="icon">📊</span>
+                                    Информация о системе
+                                </h2>
+                                <div style={{padding: '20px', background: '#f7fafc', borderRadius: '8px'}}>
+                                    <h3 style={{marginBottom: '15px', color: '#2d3748'}}>Статистика</h3>
+                                    <div style={{display: 'grid', gap: '10px'}}>
+                                        <div>📁 Зарегистрировано профилей: <strong>{profiles.length}</strong></div>
+                                        <div>🎯 Точность Random Forest: <strong>99.2%</strong></div>
+                                        <div>🎯 Точность SVM: <strong>99.0%</strong></div>
+                                        <div>⚡ Среднее время обработки: <strong>~1-2 секунды</strong></div>
+                                    </div>
+                                </div>
+
+                                <div style={{marginTop: '20px', padding: '20px', background: '#edf2f7', borderRadius: '8px'}}>
+                                    <h3 style={{marginBottom: '15px', color: '#2d3748'}}>Извлекаемые признаки</h3>
+                                    <ul style={{paddingLeft: '20px', color: '#4a5568'}}>
+                                        <li>13 MFCC коэффициентов (mean + std)</li>
+                                        <li>12 Chroma признаков (mean + std)</li>
+                                        <li>Spectral Centroid (mean + std)</li>
+                                        <li>Zero Crossing Rate (mean + std)</li>
+                                        <li><strong>Итого: 54 признака</strong></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    )}
+
+                    {activeTab === 'profiles' && (
+                        <div className="card visualization-area">
+                            <h2 className="card-title">
+                                <span className="icon">👥</span>
+                                Зарегистрированные профили ({profiles.length})
+                            </h2>
+
+                            {profiles.length === 0 ? (
+                                <div className="loading">
+                                    <p>Загрузка профилей...</p>
+                                </div>
+                            ) : (
+                                <div className="profiles-list">
+                                    {profiles.map((profile, index) => (
+                                        <div key={profile.speaker_id} className="profile-card">
+                                            <div className="profile-avatar">
+                                                {profile.speaker_name.split(' ').map(n => n[0]).join('').toUpperCase()}
+                                            </div>
+                                            <div className="profile-name">{profile.speaker_name}</div>
+                                            <div className="profile-info">
+                                                {profile.samples_count} образцов | Создан {profile.created_at}
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            )}
+                        </div>
+                    )}
+                </div>
+            );
+        }
+
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>

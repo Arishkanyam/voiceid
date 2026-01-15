@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environment
+venv/
+.env
+
+# Docker
+*.db
+/data/speaker_audio/
+/models/
+
+# Logs
+*.log

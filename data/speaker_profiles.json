@@ -1,0 +1,345 @@
+{
+  "speaker_001": {
+    "name": "Speaker 001",
+    "samples_count": 49,
+    "created_at": "2024-01-01",
+    "accent": "standard",
+    "quality_score": 0.95
+  },
+  "speaker_002": {
+    "name": "Speaker 002",
+    "samples_count": 47,
+    "created_at": "2024-01-01",
+    "accent": "standard",
+    "quality_score": 0.95
+  },
+  "speaker_003": {
+    "name": "Speaker 003",
+    "samples_count": 34,
+    "created_at": "2024-01-01",
+    "accent": "standard",
+    "quality_score": 0.95
+  },
+  "speaker_004": {
+    "name": "Speaker 004",
+    "samples_count": 53,
+    "created_at": "2024-01-01",
+    "accent": "standard",
+    "quality_score": 0.95
+  },
+  "speaker_005": {
+    "name": "Speaker 005",
+    "samples_count": 31,
+    "created_at": "2024-01-01",
+    "accent": "standard",
+    "quality_score": 0.95
+  },
+  "speaker_006": {
+    "name": "Speaker 006",
+    "samples_count": 36,
+    "created_at": "2024-01-01",
+    "accent": "standard",
+    "quality_score": 0.95
+  },
+  "speaker_007": {
+    "name": "Speaker 007",
+    "samples_count": 56,
+    "created_at": "2024-01-01",
+    "accent": "standard",
+    "quality_score": 0.95
+  },
+  "speaker_008": {
+    "name": "Speaker 008",
+    "samples_count": 53,
+    "created_at": "2024-01-01",
+    "accent": "standard",
+    "quality_score": 0.95
+  },
+  "speaker_009": {
+    "name": "Speaker 009",
+    "samples_count": 46,
+    "created_at": "2024-01-01",
+    "accent": "standard",
+    "quality_score": 0.95
+  },
+  "speaker_010": {
+    "name": "Speaker 010",
+    "samples_count": 50,
+    "created_at": "2024-01-01",
+    "accent": "standard",
+    "quality_score": 0.95
+  },
+  "speaker_011": {
+    "name": "Speaker 011",
+    "samples_count": 30,
+    "created_at": "2024-01-01",
+    "accent": "standard",
+    "quality_score": 0.95
+  },
+  "speaker_012": {
+    "name": "Speaker 012",
+    "samples_count": 58,
+    "created_at": "2024-01-01",
+    "accent": "standard",
+    "quality_score": 0.95
+  },
+  "speaker_013": {
+    "name": "Speaker 013",
+    "samples_count": 31,
+    "created_at": "2024-01-01",
+    "accent": "standard",
+    "quality_score": 0.95
+  },
+  "speaker_014": {
+    "name": "Speaker 014",
+    "samples_count": 39,
+    "created_at": "2024-01-01",
+    "accent": "standard",
+    "quality_score": 0.95
+  },
+  "speaker_015": {
+    "name": "Speaker 015",
+    "samples_count": 45,
+    "created_at": "2024-01-01",
+    "accent": "standard",
+    "quality_score": 0.95
+  },
+  "speaker_016": {
+    "name": "Speaker 016",
+    "samples_count": 39,
+    "created_at": "2024-01-01",
+    "accent": "standard",
+    "quality_score": 0.95
+  },
+  "speaker_017": {
+    "name": "Speaker 017",
+    "samples_count": 40,
+    "created_at": "2024-01-01",
+    "accent": "standard",
+    "quality_score": 0.95
+  },
+  "speaker_018": {
+    "name": "Speaker 018",
+    "samples_count": 45,
+    "created_at": "2024-01-01",
+    "accent": "standard",
+    "quality_score": 0.95
+  },
+  "speaker_019": {
+    "name": "Speaker 019",
+    "samples_count": 48,
+    "created_at": "2024-01-01",
+    "accent": "standard",
+    "quality_score": 0.95
+  },
+  "speaker_020": {
+    "name": "Speaker 020",
+    "samples_count": 59,
+    "created_at": "2024-01-01",
+    "accent": "standard",
+    "quality_score": 0.95
+  },
+  "speaker_021": {
+    "name": "Speaker 021",
+    "samples_count": 43,
+    "created_at": "2024-01-01",
+    "accent": "standard",
+    "quality_score": 0.95
+  },
+  "speaker_022": {
+    "name": "Speaker 022",
+    "samples_count": 39,
+    "created_at": "2024-01-01",
+    "accent": "standard",
+    "quality_score": 0.95
+  },
+  "speaker_023": {
+    "name": "Speaker 023",
+    "samples_count": 30,
+    "created_at": "2024-01-01",
+    "accent": "standard",
+    "quality_score": 0.95
+  },
+  "speaker_024": {
+    "name": "Speaker 024",
+    "samples_count": 53,
+    "created_at": "2024-01-01",
+    "accent": "standard",
+    "quality_score": 0.95
+  },
+  "speaker_025": {
+    "name": "Speaker 025",
+    "samples_count": 35,
+    "created_at": "2024-01-01",
+    "accent": "standard",
+    "quality_score": 0.95
+  },
+  "speaker_026": {
+    "name": "Speaker 026",
+    "samples_count": 32,
+    "created_at": "2024-01-01",
+    "accent": "standard",
+    "quality_score": 0.95
+  },
+  "speaker_027": {
+    "name": "Speaker 027",
+    "samples_count": 48,
+    "created_at": "2024-01-01",
+    "accent": "standard",
+    "quality_score": 0.95
+  },
+  "speaker_028": {
+    "name": "Speaker 028",
+    "samples_count": 45,
+    "created_at": "2024-01-01",
+    "accent": "standard",
+    "quality_score": 0.95
+  },
+  "speaker_029": {
+    "name": "Speaker 029",
+    "samples_count": 40,
+    "created_at": "2024-01-01",
+    "accent": "standard",
+    "quality_score": 0.95
+  },
+  "speaker_030": {
+    "name": "Speaker 030",
+    "samples_count": 54,
+    "created_at": "2024-01-01",
+    "accent": "standard",
+    "quality_score": 0.95
+  },
+  "speaker_031": {
+    "name": "Speaker 031",
+    "samples_count": 54,
+    "created_at": "2024-01-01",
+    "accent": "standard",
+    "quality_score": 0.95
+  },
+  "speaker_032": {
+    "name": "Speaker 032",
+    "samples_count": 47,
+    "created_at": "2024-01-01",
+    "accent": "standard",
+    "quality_score": 0.95
+  },
+  "speaker_033": {
+    "name": "Speaker 033",
+    "samples_count": 34,
+    "created_at": "2024-01-01",
+    "accent": "standard",
+    "quality_score": 0.95
+  },
+  "speaker_034": {
+    "name": "Speaker 034",
+    "samples_count": 53,
+    "created_at": "2024-01-01",
+    "accent": "standard",
+    "quality_score": 0.95
+  },
+  "speaker_035": {
+    "name": "Speaker 035",
+    "samples_count": 30,
+    "created_at": "2024-01-01",
+    "accent": "standard",
+    "quality_score": 0.95
+  },
+  "speaker_036": {
+    "name": "Speaker 036",
+    "samples_count": 46,
+    "created_at": "2024-01-01",
+    "accent": "standard",
+    "quality_score": 0.95
+  },
+  "speaker_037": {
+    "name": "Speaker 037",
+    "samples_count": 35,
+    "created_at": "2024-01-01",
+    "accent": "standard",
+    "quality_score": 0.95
+  },
+  "speaker_038": {
+    "name": "Speaker 038",
+    "samples_count": 40,
+    "created_at": "2024-01-01",
+    "accent": "standard",
+    "quality_score": 0.95
+  },
+  "speaker_039": {
+    "name": "Speaker 039",
+    "samples_count": 40,
+    "created_at": "2024-01-01",
+    "accent": "standard",
+    "quality_score": 0.95
+  },
+  "speaker_040": {
+    "name": "Speaker 040",
+    "samples_count": 36,
+    "created_at": "2024-01-01",
+    "accent": "standard",
+    "quality_score": 0.95
+  },
+  "speaker_041": {
+    "name": "Speaker 041",
+    "samples_count": 32,
+    "created_at": "2024-01-01",
+    "accent": "standard",
+    "quality_score": 0.95
+  },
+  "speaker_042": {
+    "name": "Speaker 042",
+    "samples_count": 44,
+    "created_at": "2024-01-01",
+    "accent": "standard",
+    "quality_score": 0.95
+  },
+  "speaker_043": {
+    "name": "Speaker 043",
+    "samples_count": 39,
+    "created_at": "2024-01-01",
+    "accent": "standard",
+    "quality_score": 0.95
+  },
+  "speaker_044": {
+    "name": "Speaker 044",
+    "samples_count": 52,
+    "created_at": "2024-01-01",
+    "accent": "standard",
+    "quality_score": 0.95
+  },
+  "speaker_045": {
+    "name": "Speaker 045",
+    "samples_count": 58,
+    "created_at": "2024-01-01",
+    "accent": "standard",
+    "quality_score": 0.95
+  },
+  "speaker_046": {
+    "name": "Speaker 046",
+    "samples_count": 41,
+    "created_at": "2024-01-01",
+    "accent": "standard",
+    "quality_score": 0.95
+  },
+  "speaker_047": {
+    "name": "Speaker 047",
+    "samples_count": 39,
+    "created_at": "2024-01-01",
+    "accent": "standard",
+    "quality_score": 0.95
+  },
+  "speaker_048": {
+    "name": "Speaker 048",
+    "samples_count": 46,
+    "created_at": "2024-01-01",
+    "accent": "standard",
+    "quality_score": 0.95
+  },
+  "speaker_049": {
+    "name": "Speaker 049",
+    "samples_count": 30,
+    "created_at": "2024-01-01",
+    "accent": "standard",
+    "quality_score": 0.95
+  }
+}
